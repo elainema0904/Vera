@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will you be my Valentine? 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Itim&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pink: #ff9ec5;
+      --rose: #ff6b9d;
+      --deep-rose: #e84393;
+      --cream: #fff5f8;
+      --white: #ffffff;
+      --gold: #ffd93d;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Quicksand', 'Itim', sans-serif;
+      background: linear-gradient(160deg, #fff0f5 0%, #ffe4ec 30%, #ffd6e4 60%, #ffcce0 100%);
+      color: #5c3d4a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    /* 飘落的小爱心背景 */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.4;
+      animation: floatDown 8s linear infinite;
+    }
+
+    .heart-float:nth-child(1) { left: 5%; animation-delay: 0s; }
+    .heart-float:nth-child(2) { left: 15%; animation-delay: 1.5s; }
+    .heart-float:nth-child(3) { left: 25%; animation-delay: 3s; }
+    .heart-float:nth-child(4) { left: 35%; animation-delay: 0.5s; }
+    .heart-float:nth-child(5) { left: 45%; animation-delay: 2s; }
+    .heart-float:nth-child(6) { left: 55%; animation-delay: 4s; }
+    .heart-float:nth-child(7) { left: 65%; animation-delay: 1s; }
+    .heart-float:nth-child(8) { left: 75%; animation-delay: 2.5s; }
+    .heart-float:nth-child(9) { left: 85%; animation-delay: 3.5s; }
+    .heart-float:nth-child(10) { left: 95%; animation-delay: 0.8s; }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0.5;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,248,250,0.98) 100%);
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow:
+        0 20px 60px rgba(232, 67, 147, 0.15),
+        0 0 0 1px rgba(255, 182, 193, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      text-align: center;
+      animation: cardIn 0.8s ease-out;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .title {
+      font-family: 'Itim', cursive;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--deep-rose);
+      margin-bottom: 0.3rem;
+      text-shadow: 0 2px 8px rgba(232, 67, 147, 0.2);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--rose);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.8rem;
+      font-weight: 600;
+    }
+
+    .heart-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .big-heart {
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .big-heart:nth-child(2) { animation-delay: 0.2s; }
+    .big-heart:nth-child(3) { animation-delay: 0.4s; }
+
+    .big-heart:hover {
+      transform: scale(1.3);
+    }
+
+    .big-heart:active {
+      transform: scale(1.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #6b4a55;
+      margin: 1rem 0;
+      padding: 0 0.5rem;
+    }
+
+    .signature {
+      font-family: 'Itim', cursive;
+      font-size: 1.4rem;
+      color: var(--deep-rose);
+      margin-top: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* 点击出现的爱心 */
+    .click-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 1.5rem;
+      animation: clickHeart 1s ease-out forwards;
+    }
+
+    @keyframes clickHeart {
+      0% {
+        opacity: 1;
+        transform: scale(0.5) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.5) translateY(-80px);
+      }
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--rose);
+      opacity: 0.8;
+    }
+
+    /* 按钮区域 */
+    .ask-title {
+      font-family: 'Itim', cursive;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep-rose);
+      margin-bottom: 1.8rem;
+      line-height: 1.4;
+      text-shadow: 0 2px 8px rgba(232, 67, 147, 0.2);
+    }
+
+    .btn-wrap {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      min-height: 120px;
+    }
+
+    .btn {
+      padding: 0.65rem 1.8rem;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+      color: white;
+      box-shadow: 0 4px 16px rgba(232, 67, 147, 0.4);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(232, 67, 147, 0.5);
+    }
+
+    .btn-yes:active {
+      transform: scale(1.02);
+    }
+
+    .btn-no {
+      background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+      color: #666;
+      position: relative;
+      user-select: none;
+    }
+
+    .btn-no:hover {
+      transform: scale(1.02);
+    }
+
+    .result {
+      display: none;
+      margin-top: 1.2rem;
+      font-family: 'Itim', cursive;
+      font-size: 1.6rem;
+      color: var(--deep-rose);
+      font-weight: 700;
+      animation: cardIn 0.5s ease-out;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    /* 分页：第一页问句，第二页照片 */
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page.active {
+      display: flex;
+      animation: cardIn 0.6s ease-out;
+    }
+
+    .page-success .card {
+      max-width: 420px;
+    }
+
+    .page-success .success-title {
+      font-family: 'Itim', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--deep-rose);
+      margin-bottom: 1rem;
+    }
+
+    .photo-wrap {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(232, 67, 147, 0.2);
+      margin: 0.5rem 0 1rem;
+      background: #fff0f5;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: middle;
+    }
+
+    .photo-wrap .placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #ffe4ec 0%, #ffd6e4 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose);
+      font-size: 3rem;
+      gap: 0.75rem;
+    }
+
+    .photo-wrap .placeholder .btn-pick {
+      margin-top: 0.25rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+      color: white;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(232, 67, 147, 0.3);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .photo-wrap .placeholder .btn-pick:hover {
+      opacity: 0.95;
+      transform: scale(1.02);
+    }
+
+    .photo-wrap input[type="file"] {
+      display: none;
+    }
+
+    .page-success .footer-note {
+      margin-top: 1rem;
+    }
+
+    .chicks-wrap {
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto 1rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(232, 67, 147, 0.2);
+    }
+
+    .chicks-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- 第一页：Will you be my Valentine? -->
+  <section class="page active" id="pageAsk">
+    <main class="card">
+      <h1 class="ask-title">Vera, Will you be my Valentine?</h1>
+      <div class="chicks-wrap">
+        <img src="cuo-chicks.png" alt="惊喜的小鸡">
+      </div>
+      <div class="heart-row">
+        <span class="big-heart" aria-hidden="true">🙏</span>
+        <span class="big-heart" aria-hidden="true">🙏</span>
+        <span class="big-heart" aria-hidden="true">🙏</span>
+      </div>
+      <div class="btn-wrap" id="btnWrap">
+        <button type="button" class="btn btn-yes" id="btnYes">Yes</button>
+        <button type="button" class="btn btn-no" id="btnNo">No</button>
+      </div>
+      <p class="footer-note">I know you won't say no.</p>
+    </main>
+  </section>
+
+  <!-- 第二页：点击 Yes 后显示，带照片 -->
+  <section class="page page-success" id="pageSuccess">
+    <main class="card">
+      <h2 class="success-title">Yay! Happy Valentine's! 💕💗💖</h2>
+      <div class="heart-row">
+        <span class="big-heart" aria-hidden="true">💕</span>
+        <span class="big-heart" aria-hidden="true">💗</span>
+        <span class="big-heart" aria-hidden="true">💖</span>
+      </div>
+      <div class="photo-wrap">
+        <img src="photo.jpg" alt="Photo" id="photoImg">
+        <div class="placeholder" id="photoPlaceholder" style="display: none;">
+          📷<br>
+          <span style="font-size: 0.85rem;">点击下方按钮选择照片</span>
+          <input type="file" id="photoInput" accept="image/*">
+          <button type="button" class="btn-pick" id="photoPickBtn">选择照片</button>
+        </div>
+      </div>
+      <p class="message">谢谢你愿意做我的 Valentine～</p>
+      <p class="footer-note">I know you won't say no.</p>
+    </main>
+  </section>
+
+  <script>
+    // 背景飘落爱心
+    const hearts = ['💕', '💗', '💖', '💝', '🌸', '♥'];
+    const bg = document.getElementById('heartsBg');
+    for (let i = 0; i < 10; i++) {
+      const el = document.createElement('span');
+      el.className = 'heart-float';
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      el.style.left = (5 + Math.random() * 90) + '%';
+      el.style.animationDuration = (6 + Math.random() * 6) + 's';
+      el.style.animationDelay = Math.random() * 4 + 's';
+      bg.appendChild(el);
+    }
+
+    // No 按钮：鼠标靠近就跑开，永远点不到
+    const btnNo = document.getElementById('btnNo');
+    const btnWrap = document.getElementById('btnWrap');
+    const btnYes = document.getElementById('btnYes');
+
+    function moveNo() {
+      const w = btnWrap.offsetWidth;
+      const h = btnWrap.offsetHeight;
+      const bw = btnNo.offsetWidth;
+      const bh = btnNo.offsetHeight;
+      const padding = 16;
+      const minX = padding + bw / 2;
+      const maxX = w - bw / 2 - padding;
+      const minY = padding + bh / 2;
+      const maxY = h - bh / 2 - padding;
+      const x = minX + Math.random() * Math.max(0, maxX - minX);
+      const y = minY + Math.random() * Math.max(0, maxY - minY);
+      btnNo.style.left = x + 'px';
+      btnNo.style.top = y + 'px';
+      btnNo.style.transform = 'translate(-50%, -50%)';
+    }
+
+    btnNo.style.position = 'absolute';
+    btnNo.style.left = '50%';
+    btnNo.style.top = '50%';
+    btnNo.style.transform = 'translate(-50%, -50%)';
+    btnNo.addEventListener('mouseenter', moveNo);
+    btnNo.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      moveNo();
+    }, { passive: false });
+
+    // 鼠标在按钮区域移动时，如果离 No 太近也让它跑
+    btnWrap.addEventListener('mousemove', function(e) {
+      const noRect = btnNo.getBoundingClientRect();
+      const cx = noRect.left + noRect.width / 2;
+      const cy = noRect.top + noRect.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      if (dist < 80) moveNo();
+    });
+
+    // 点 Yes 显示结果 + 飘爱心
+    function createClickHeart(x, y) {
+      const heart = document.createElement('span');
+      heart.className = 'click-heart';
+      heart.textContent = ['💕', '💗', '💖', '💝'][Math.floor(Math.random() * 4)];
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    }
+
+    var pageAsk = document.getElementById('pageAsk');
+    var pageSuccess = document.getElementById('pageSuccess');
+    var photoImg = document.getElementById('photoImg');
+    var photoPlaceholder = document.getElementById('photoPlaceholder');
+    var photoInput = document.getElementById('photoInput');
+    var photoPickBtn = document.getElementById('photoPickBtn');
+
+    function showPhotoPlaceholder() {
+      photoImg.style.display = 'none';
+      photoPlaceholder.style.display = 'flex';
+    }
+
+    photoImg.onerror = showPhotoPlaceholder;
+    if (photoImg.complete && photoImg.naturalWidth === 0) showPhotoPlaceholder();
+
+    photoPickBtn.addEventListener('click', function() {
+      photoInput.click();
+    });
+
+    photoInput.addEventListener('change', function() {
+      var file = this.files && this.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      var reader = new FileReader();
+      reader.onerror = function() { showPhotoPlaceholder(); };
+      reader.onload = function() {
+        var dataUrl = reader.result;
+        photoImg.onload = function() {
+          photoImg.style.display = 'block';
+          photoPlaceholder.style.display = 'none';
+          photoImg.onload = null;
+        };
+        photoImg.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+      this.value = '';
+    });
+
+    btnYes.addEventListener('click', function() {
+      createClickHeart(btnYes.getBoundingClientRect().left + 40, btnYes.getBoundingClientRect().top);
+      createClickHeart(btnYes.getBoundingClientRect().left + 20, btnYes.getBoundingClientRect().top - 20);
+      createClickHeart(btnYes.getBoundingClientRect().left + 60, btnYes.getBoundingClientRect().top - 10);
+      pageAsk.classList.remove('active');
+      pageSuccess.classList.add('active');
+    });
+
+    document.querySelectorAll('.big-heart').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        createClickHeart(e.clientX, e.clientY);
+        createClickHeart(e.clientX + 20, e.clientY - 10);
+        createClickHeart(e.clientX - 15, e.clientY + 5);
+      });
+    });
+  </script>
+</body>
+</html>
